@@ -1,0 +1,13 @@
+#docker run -p 5005:5005 -v /path/to/data:/app/data -e PASSWORD=flame_password flame
+version: '3.5'
+services:
+  flame:
+    image: pawelmalak/flame
+    container_name: flame
+    ports:
+      - '5005:5005'
+    volumes:
+      - '/opt/flame/data:/app/data'
+    environment:
+      - 'PASSWORD=123'
+    restart: unless-stopped
