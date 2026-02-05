@@ -1,0 +1,23 @@
+#docker run --rm -d -p 80:80 myphp:01
+version: '3.5'
+services:
+  web-server:
+    image: myphp:01
+    container_name: myphp
+    volumes:
+    #   - '/var/www 
+    #   - '/opt/
+      - 'apache-config:/var/www/config'
+    environment:
+       - 'OWNER=swarg'
+       - 'TYPE=demo'
+    ports:
+      - '80:80'
+    restart: unless-stopped
+
+volumes:
+  apache-config:
+networks:
+  default:
+    driver: bridge
+    name: webnet
